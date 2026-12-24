@@ -20,11 +20,9 @@
 
 1. Установите [Z-City](https://github.com/uzelezz123/Z-City) и её контент.
 2. Положите эту папку в `garrysmod/addons/zcity-poacher`.
-3. Добавьте на сервер аддоны с моделями (игрокам они скачаются сами):
-   - [1720614156](https://steamcommunity.com/sharedfiles/filedetails/?id=1720614156): модель костюма
-   - [864512618](https://steamcommunity.com/sharedfiles/filedetails/?id=864512618): модель ножа
-   - [2860779448](https://steamcommunity.com/sharedfiles/filedetails/?id=2860779448): модель дубинки
-4. Перезапустите сервер.
+3. Перезапустите сервер.
+
+Модели уже лежат внутри аддона, отдельно на сервер их ставить не нужно. Игрокам они скачиваются из Workshop, потому что из папки сервера модели сами не передаются.
 
 ## Настройка
 
@@ -32,4 +30,8 @@
 
 ## Лицензия
 
-AGPL-3.0, как у Z-City. Модели в репозиторий не входят, они принадлежат своим авторам.
+AGPL-3.0, как у Z-City. Лицензия относится только к коду. Модели и текстуры принадлежат своим авторам и взяты из этих аддонов:
+
+- [1720614156](https://steamcommunity.com/sharedfiles/filedetails/?id=1720614156): костюм (`models/bala`)
+- [864512618](https://steamcommunity.com/sharedfiles/filedetails/?id=864512618): нож (`models/auditor`)
+- [2860779448](https://steamcommunity.com/sharedfiles/filedetails/?id=2860779448): дубинка (`models/baston`)

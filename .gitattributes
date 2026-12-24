@@ -1,1 +1,7 @@
 * text=auto
+*.mdl binary
+*.vvd binary
+*.vtx binary
+*.phy binary
+*.vtf binary
+*.vmt -text

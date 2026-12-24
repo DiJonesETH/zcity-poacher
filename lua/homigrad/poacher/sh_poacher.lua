@@ -14,6 +14,9 @@ local Poacher = hg.Poacher
 	Poacher.SuitColor = Color(40, 40, 40)
 	Poacher.SuitModel = "models/bala/monsterboys_pm.mdl"
 	Poacher.SuitFallbackModel = "models/distac/player/ghostface.mdl" -- if the workshop content is missing
+	player_manager.AddValidModel("Monster Boy", Poacher.SuitModel)
+	player_manager.AddValidHands("Monster Boy", "models/bala/monsterboy_arms.mdl", 0, "00000000")
+
 	Poacher.SuitBodygroups = {
 		["feet"] = 1,
 		["plate carrier"] = 1,

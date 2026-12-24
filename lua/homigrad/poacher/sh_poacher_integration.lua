@@ -2,6 +2,8 @@
 --; This folder is loaded by lua/autorun/loader.lua of Z-City itself
 local Poacher = hg.Poacher
 
+-- models are included in this addon, but clients can't get them from the server's folder.
+-- if the addon is published in the workshop, replace these ids with its own id
 if SERVER then
 	local hg_loadcontent = GetConVar("hg_loadcontent")
 
