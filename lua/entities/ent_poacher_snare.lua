@@ -15,6 +15,7 @@ ENT.HangNeckHeight = 92
 ENT.HoistTime = 1.5
 ENT.NeckDeathTime = 14
 ENT.OxygenLossTime = 9
+ENT.HoistTolerance = 40 -- body that is still further than that is stuck on something
 
 local neckBones = {"ValveBiped.Bip01_Head1"}
 local feetBones = {
@@ -123,24 +124,17 @@ function ENT:IsCaught(ply)
 	return math.abs(diff.z) < 20 and diff:Length2DSqr() < self.LoopRadius ^ 2
 end
 
-function ENT:Spring(ply)
-	local org = ply.organism
+-- grabs the ragdoll and starts to lift it, returns false if there is nothing to hold
+function ENT:Catch(rag, org)
 	local names = {}
 
 	if self:GetNeck() then
 		names = neckBones
 	else
 		for _, info in ipairs(feetBones) do
-			if not org[info[2]] then names[#names + 1] = info[1] end
+			if not org or not org[info[2]] then names[#names + 1] = info[1] end
 		end
 	end
-
-	if #names == 0 then return end
-
-	hg.Fake(ply, nil, true)
-
-	local rag = ply.FakeRagdoll
-	if not IsValid(rag) then return end
 
 	self.Held = {}
 
@@ -155,7 +149,7 @@ function ENT:Spring(ply)
 		end
 	end
 
-	if #self.Held == 0 then return end
+	if #self.Held == 0 then return false end
 
 	rag.PoacherSnare = self
 	self:SetVictim(rag)
@@ -165,6 +159,18 @@ function ENT:Spring(ply)
 	self.LastThink = CurTime()
 
 	rag:EmitSound("weapons/crossbow/reload1.wav", 65, 120)
+
+	return true
+end
+
+function ENT:Spring(ply)
+	local org = ply.organism
+	if not self:GetNeck() and org.llegamputated and org.rlegamputated then return end
+
+	hg.Fake(ply, nil, true)
+
+	local rag = ply.FakeRagdoll
+	if not IsValid(rag) or not self:Catch(rag, org) then return end
 
 	if self:GetNeck() then
 		ply:Notify("The wire... it's around my neck...", 10, "poacher_snare", 0)
@@ -215,6 +221,15 @@ function ENT:Hoist(rag, dt)
 	end
 
 	return done
+end
+
+function ENT:IsStuck(rag)
+	for i, held in ipairs(self.Held) do
+		local phys = rag:GetPhysicsObjectNum(held.num)
+		if IsValid(phys) and phys:GetPos():Distance(self:GetHangPoint(i)) > self.HoistTolerance then return true end
+	end
+
+	return false
 end
 
 function ENT:Tie(rag)
@@ -301,7 +316,18 @@ function ENT:Think()
 	self.LastThink = CurTime()
 
 	if self.HoistEnd then
-		if self:Hoist(rag, dt) or self.HoistEnd < CurTime() then self.HoistEnd = nil end
+		if self:Hoist(rag, dt) then
+			self.HoistEnd = nil
+		elseif self.HoistEnd < CurTime() then
+			self.HoistEnd = nil
+
+			-- skinned body just falls back on the ground
+			if self.DropIfStuck and self:IsStuck(rag) then
+				self:Remove()
+
+				return true
+			end
+		end
 	else
 		self:Tie(rag)
 	end

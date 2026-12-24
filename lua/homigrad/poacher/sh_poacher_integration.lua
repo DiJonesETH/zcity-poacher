@@ -22,6 +22,7 @@ Has a boot knife.
 Has 8 snares: they lift victims by the legs or hang them by the neck.
 Has a tripwire gun with a 12 gauge shell.
 Has a suitcase with a combat suit: silent movement, fast attacks with bladed weapons, hidden identity, body armor and night vision.
+Can skin bodies and ragdolled players: crouch and hold E + R.
 For people who like to wait.]]
 
 	local objective = "You're a poacher and they are your prey. Set up your traps, put on the suit and hunt everyone down."

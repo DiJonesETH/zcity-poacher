@@ -24,6 +24,44 @@ local Poacher = hg.Poacher
 	}
 --//
 
+--\\ Snare
+	Poacher.SnareMaxHeight = 262 -- 5 meters, 1 unit = 0.01905 m
+	Poacher.SnareMinHeight = 96
+
+	-- checks that the snare can hang between these two surfaces
+	function Poacher.CheckSnare(ceiling, floor)
+		if not ceiling.Hit or not floor.Hit or ceiling.HitSky then return false, "There is no ceiling" end
+		if not ceiling.HitWorld or not floor.HitWorld then return false, "Can't attach to this" end
+
+		local height = ceiling.HitPos.z - floor.HitPos.z
+
+		if height > Poacher.SnareMaxHeight then return false, "The ceiling is too high (5 meters max)" end
+		if height < Poacher.SnareMinHeight then return false, "The ceiling is too low" end
+
+		return true
+	end
+--//
+
+--\\ Skinning
+	Poacher.SkinTime = 5
+	Poacher.SkinReach = 85
+	Poacher.SkinName = "Unidentified"
+	Poacher.SkinMaterial = "models/flesh"
+
+	-- ragdoll the player is looking at
+	function Poacher.GetSkinTarget(ply)
+		if not ply:Alive() or not ply:Crouching() or ply:InVehicle() then return end
+
+		local tr = hg.eyeTrace(ply, Poacher.SkinReach)
+		local rag = tr and tr.Entity
+
+		if not IsValid(rag) or not rag:IsRagdoll() or rag:GetNWBool("Poacher_Skinned", false) then return end
+		if not rag:LookupBone("ValveBiped.Bip01_Pelvis") then return end
+
+		return rag
+	end
+--//
+
 --\\ Firearms
 	-- based on homigrad_base, but not firearms
 	local notFirearms = {
@@ -117,4 +155,18 @@ if CLIENT then
 
 		draw.SimpleText(text, "ZCity_Tiny", ScrW() * 0.5, y - 4, color_white, TEXT_ALIGN_CENTER, TEXT_ALIGN_BOTTOM)
 	end
+
+	hook.Add("HUDPaint", "Poacher_Skinning", function()
+		local ply = LocalPlayer()
+		if not IsValid(ply) or not ply:GetNWBool("Poacher_Perks", false) then return end
+		if IsValid(ply:GetNWEntity("FakeRagdoll")) then return end
+
+		local start = ply:GetNWFloat("Poacher_SkinStart", 0)
+
+		if start > 0 then
+			Poacher.DrawProgress("Skinning...", (CurTime() - start) / Poacher.SkinTime)
+		elseif Poacher.GetSkinTarget(ply) then
+			draw.SimpleText("Hold [E + R] to skin", "ZCity_Tiny", ScrW() * 0.5, ScrH() * 0.62, color_white, TEXT_ALIGN_CENTER, TEXT_ALIGN_BOTTOM)
+		end
+	end)
 end

@@ -5,6 +5,7 @@ local Poacher = hg.Poacher
 		if not IsValid(ply) then return end
 
 		ply.PoacherPerks = true
+		ply:SetNWBool("Poacher_Perks", true)
 		ply:SetNWBool("Poacher_NoFirearms", true)
 		ply.MeleeDamageMul = Poacher.MeleeDamageMul
 
@@ -23,6 +24,7 @@ local Poacher = hg.Poacher
 	function Poacher.Clear(ply)
 		if ply.PoacherPerks then
 			ply.PoacherPerks = nil
+			ply:SetNWBool("Poacher_Perks", false)
 			ply.MeleeDamageMul = nil
 			ply:SetNWBool("Poacher_NoFirearms", false)
 		end

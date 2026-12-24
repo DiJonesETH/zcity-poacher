@@ -15,9 +15,6 @@ SWEP.TrapAmount = 8
 SWEP.PlantTime = 2
 SWEP.ModeNames = {"Legs", "Neck"}
 
-SWEP.MaxHeight = 262 -- 5 meters, 1 unit = 0.01905 m
-SWEP.MinHeight = 96
-
 function SWEP:FindPlacement(ply)
 	local start = ply:EyePos()
 	local tr = util.TraceLine({
@@ -41,13 +38,10 @@ function SWEP:FindPlacement(ply)
 
 	local ceiling, floor = up and tr2 or tr, up and tr or tr2
 
-	if not tr2.Hit or tr2.StartSolid or ceiling.HitSky then return nil, "There is no ceiling" end
-	if not ceiling.HitWorld or not floor.HitWorld then return nil, "Can't attach to this" end
+	if tr2.StartSolid then return nil, "There is no ceiling" end
 
-	local height = ceiling.HitPos.z - floor.HitPos.z
-
-	if height > self.MaxHeight then return nil, "The ceiling is too high (5 meters max)" end
-	if height < self.MinHeight then return nil, "The ceiling is too low" end
+	local ok, reason = hg.Poacher.CheckSnare(ceiling, floor)
+	if not ok then return nil, reason end
 
 	return {pos = ceiling.HitPos + ceiling.HitNormal * 0.5, floor = floor.HitPos}
 end
