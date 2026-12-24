@@ -1,7 +1,7 @@
 if SERVER then AddCSLuaFile() end
 SWEP.Base = "weapon_traitor_suit"
 SWEP.PrintName = "Poacher Suit"
-SWEP.Instructions = "Small suitcase with a combat suit. Hides your identity, makes you silent, speeds up attacks with bladed weapons, has built-in body armor and night vision.\nYour clothes will stay in the suitcase, you can put them back on.\n\nLMB to change clothes (5 seconds).\nRMB to cancel.\nNight vision is toggled in the radial menu."
+SWEP.Instructions = "Small suitcase with a combat suit. Hides your identity, makes you silent, speeds up attacks with bladed weapons, has built-in body armor and night vision. Stand still for 5 seconds to become almost invisible, crouch walking keeps the effect.\nYour clothes will stay in the suitcase, you can put them back on.\n\nLMB to change clothes (5 seconds).\nRMB to cancel.\nNight vision is toggled in the radial menu."
 SWEP.Category = "ZCity Other"
 SWEP.Spawnable = true
 SWEP.ModelScale = 0.6

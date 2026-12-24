@@ -1,25 +1,35 @@
---; Poacher that doesn't move becomes hard to see
+--; Poacher in the suit becomes hard to see when he doesn't move.
+--; Crouch walking doesn't break the camouflage, but can't start it
 local Poacher = hg.Poacher
 
 Poacher.CamoTime = 5
 Poacher.CamoTransparency = 0.8
 Poacher.CamoMaxSpeed = 5
+Poacher.CamoAirTime = 0.25 -- stairs and small ledges don't break the camouflage
 
 if SERVER then
 	local function setCamo(ply, enable)
 		if ply:GetNWBool("Poacher_Camo", false) ~= enable then ply:SetNWBool("Poacher_Camo", enable) end
 	end
 
-	local function isStanding(ply)
-		if not ply:Alive() or ply:InVehicle() or IsValid(ply.FakeRagdoll) or not ply:OnGround() then return false end
+	local function canHide(ply)
+		if not ply.PoacherSuit or not ply:Alive() or ply:InVehicle() or IsValid(ply.FakeRagdoll) then return false end
 
-		return ply:GetVelocity():LengthSqr() < Poacher.CamoMaxSpeed ^ 2
+		if ply:OnGround() then ply.PoacherLastGround = CurTime() end
+
+		return CurTime() - (ply.PoacherLastGround or 0) <= Poacher.CamoAirTime
+	end
+
+	local function isStanding(ply)
+		if ply:GetVelocity():LengthSqr() < Poacher.CamoMaxSpeed ^ 2 then return true end
+
+		return ply:GetNWBool("Poacher_Camo", false) and ply:Crouching()
 	end
 
 	hook.Add("PlayerPostThink", "Poacher_Camo", function(ply)
 		if not ply.PoacherPerks then return end
 
-		if not isStanding(ply) then
+		if not canHide(ply) or not isStanding(ply) then
 			ply.PoacherStandingSince = nil
 			setCamo(ply, false)
 

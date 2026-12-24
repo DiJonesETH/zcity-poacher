@@ -15,3 +15,5 @@ SWEP.basebone = 39 -- Knife_Root, handle of the pocket knife
 SWEP.weaponPos = Vector(0, 1.3, 0) -- Y moves the knife along the blade
 SWEP.weaponAng = Angle(90, 0, 90)
 SWEP.modelscale = 1
+
+SWEP.PoacherNoStamina = true -- swings don't take stamina from Poacher

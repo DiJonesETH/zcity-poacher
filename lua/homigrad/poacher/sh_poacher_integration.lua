@@ -24,7 +24,7 @@ Has 8 snares: they lift victims by the legs or hang them by the neck.
 Has 8 tripwire guns with 12 gauge shells and a decoy that makes strange sounds.
 Has a suitcase with a combat suit: silent movement, fast attacks with bladed weapons, hidden identity, body armor and night vision.
 Can skin bodies and ragdolled players: crouch and hold E + R.
-Becomes almost invisible when standing still for 5 seconds.
+In the suit becomes almost invisible after 5 seconds without movement, crouch walking doesn't break it.
 For people who like to wait.]]
 
 	local descriptionSoe = string.Replace(description, "Can't use any firearms.", "Can't use any firearms except his suppressed TOZ-106.")
@@ -113,7 +113,15 @@ For people who like to wait.]]
 						hook.Run("HG_MeleeSwing", owner, self, self:GetAttackLength())
 					end
 
-					return old(self, owner, ...)
+					if not self.PoacherNoStamina or not owner.PoacherPerks or not owner.organism then return old(self, owner, ...) end
+
+					-- swings of his own weapons are free for Poacher
+					local stamina = owner.organism.stamina
+					local subadd = stamina.subadd
+					local trace = old(self, owner, ...)
+					stamina.subadd = subadd
+
+					return trace
 				end
 			end)
 		end
@@ -205,6 +213,26 @@ For people who like to wait.]]
 	end
 --//
 
+--\\ Weak push
+	-- force that is applied to the player if he falls after the hit
+	local function patchPush()
+		local old = hg.AddForceRag
+
+		if not isfunction(old) then
+			warn("hg.AddForceRag")
+
+			return
+		end
+
+		function hg.AddForceRag(ply, physbone, force, ...)
+			local weak = Poacher.WeakPush
+			if weak and weak.ent == ply and weak.time == CurTime() then force = force * weak.mul end
+
+			return old(ply, physbone, force, ...)
+		end
+	end
+--//
+
 --\\ Armor of the suit can't be dropped or taken
 	local function patchArmor()
 		local old = hg.DropArmor
@@ -245,5 +273,6 @@ hook.Add("Initialize", "Poacher_Integration", function()
 	if SERVER then
 		patchFootsteps()
 		patchArmor()
+		patchPush()
 	end
 end)

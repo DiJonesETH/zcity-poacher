@@ -26,3 +26,33 @@ SWEP.shouldntDrawHolstered = true
 SWEP.AttackHit = "Canister.ImpactHard"
 SWEP.Attack2Hit = "Canister.ImpactHard"
 SWEP.DeploySnd = "weapons/crossbow/reload1.wav"
+
+SWEP.PoacherNoStamina = true -- swings don't take stamina from Poacher
+
+SWEP.PushMul = 0.3 -- how far the hit pushes the victim, other weapons have 1
+
+if CLIENT then return end
+
+-- called right before the hit, see patchPush in sh_poacher_integration.lua
+function SWEP:BlockingLogic(ent, ...)
+	hg.Poacher.WeakPush = {ent = ent, time = CurTime(), mul = self.PushMul}
+
+	return self.BaseClass.BlockingLogic(self, ent, ...)
+end
+
+function SWEP:PunchPlayer(ent, attacktype, normal, dmg)
+	self.LastPushDamage = dmg
+
+	return self.BaseClass.PunchPlayer(self, ent, attacktype, normal, dmg * self.PushMul)
+end
+
+-- weapon_melee has just pushed the bone of the ragdoll, take the excess back
+function SWEP:PrimaryAttackAdd(ent, trace)
+	if not IsValid(ent) or not ent:IsRagdoll() then return end
+
+	local phys = ent:GetPhysicsObjectNum(trace.PhysicsBone or 0)
+	if not IsValid(phys) then return end
+
+	local force = math.min(self.LastPushDamage or 0, 25) * 400
+	phys:ApplyForceOffset(trace.Normal * -force * (1 - self.PushMul), trace.HitPos)
+end
