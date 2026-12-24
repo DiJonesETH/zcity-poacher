@@ -1,0 +1,120 @@
+--; Poacher - traitor sub role for homicide. Balance values are here
+hg.Poacher = hg.Poacher or {}
+local Poacher = hg.Poacher
+
+--\\ Perks
+	Poacher.StaminaRange = 300 -- default player has 180
+	Poacher.MeleeDamageMul = 1.5
+--//
+
+--\\ Suit
+	Poacher.BladeSpeedMul = 2.5
+	Poacher.SuitChangeTime = 5
+	Poacher.SuitName = "Unknown"
+	Poacher.SuitColor = Color(40, 40, 40)
+	Poacher.SuitModel = "models/bala/monsterboys_pm.mdl"
+	Poacher.SuitFallbackModel = "models/distac/player/ghostface.mdl" -- if the workshop content is missing
+	Poacher.SuitBodygroups = {
+		["feet"] = 1,
+		["plate carrier"] = 1,
+	}
+	Poacher.SuitArmor = {
+		["torso"] = "vest1",
+		["face"] = "nightvision1",
+	}
+--//
+
+--\\ Firearms
+	-- based on homigrad_base, but not firearms
+	local notFirearms = {
+		["weapon_hg_crossbow"] = true,
+		["weapon_taser"] = true,
+	}
+
+	function Poacher.IsFirearm(wep)
+		if not IsValid(wep) or notFirearms[wep:GetClass()] then return false end
+
+		return (wep.ishgwep or wep.ishgweapon) and true or false
+	end
+
+	function Poacher.CanUseWeapon(ply, wep)
+		return not (ply:GetNWBool("Poacher_NoFirearms", false) and Poacher.IsFirearm(wep))
+	end
+
+	hook.Add("PlayerSwitchWeapon", "Poacher_NoFirearms", function(ply, oldWep, newWep)
+		if not Poacher.CanUseWeapon(ply, newWep) then return true end
+	end)
+--//
+
+-- has no own damage type, so it inherits slash from weapon_melee
+local notBlades = {
+	["weapon_hg_sledgehammer"] = true,
+}
+
+function Poacher.GetMeleeSpeedMul(ply, wep)
+	if wep.DamageType ~= DMG_SLASH or notBlades[wep:GetClass()] then return 1 end
+	if not IsValid(ply) or not ply:GetNWBool("Poacher_Suit", false) then return 1 end
+
+	return Poacher.BladeSpeedMul
+end
+
+-- shortest distance between two segments, also returns the closest point of each
+function Poacher.SegmentDistance(a1, a2, b1, b2)
+	local d1, d2, r = a2 - a1, b2 - b1, a1 - b1
+	local a, e, f = d1:Dot(d1), d2:Dot(d2), d2:Dot(r)
+	local s, t = 0, 0
+
+	if a <= 0.0001 then
+		t = e > 0.0001 and math.Clamp(f / e, 0, 1) or 0
+	else
+		local c = d1:Dot(r)
+
+		if e <= 0.0001 then
+			s = math.Clamp(-c / a, 0, 1)
+		else
+			local b = d1:Dot(d2)
+			local denom = a * e - b * b
+
+			if denom > 0.0001 then
+				s = math.Clamp((b * f - c * e) / denom, 0, 1)
+			end
+
+			t = (b * s + f) / e
+
+			if t < 0 then
+				t = 0
+				s = math.Clamp(-c / a, 0, 1)
+			elseif t > 1 then
+				t = 1
+				s = math.Clamp((b - c) / a, 0, 1)
+			end
+		end
+	end
+
+	local p1, p2 = a1 + d1 * s, b1 + d2 * t
+
+	return (p1 - p2):Length(), p1, p2
+end
+
+if CLIENT then
+	-- the wire is almost invisible for everyone except the one who placed it
+	function Poacher.GetWireAlpha(ent, from, to)
+		if ent:GetPlanter() == LocalPlayer() then return 110 end
+
+		local dist = util.DistanceToLine(from, to, EyePos())
+
+		return 14 * (1 - math.Clamp(dist / 130, 0, 1))
+	end
+
+	function Poacher.DrawProgress(text, frac)
+		local w, h = ScrW() * 0.16, ScrH() * 0.012
+		local x, y = ScrW() * 0.5 - w * 0.5, ScrH() * 0.62
+
+		surface.SetDrawColor(0, 0, 0, 180)
+		surface.DrawRect(x, y, w, h)
+		surface.SetDrawColor(155, 0, 0, 255)
+		surface.DrawRect(x + 2, y + 2, (w - 4) * math.Clamp(frac, 0, 1), h - 4)
+
+		draw.SimpleText(text, "ZCity_Tiny", ScrW() * 0.5, y - 4, color_white, TEXT_ALIGN_CENTER, TEXT_ALIGN_BOTTOM)
+	end
+end
