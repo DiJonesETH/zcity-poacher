@@ -63,14 +63,15 @@ local Poacher = hg.Poacher
 --//
 
 --\\ Firearms
-	-- based on homigrad_base, but not firearms
-	local notFirearms = {
+	-- weapons based on homigrad_base that Poacher still can use
+	local allowed = {
 		["weapon_hg_crossbow"] = true,
 		["weapon_taser"] = true,
+		["weapon_poacher_toz106"] = true, -- the only firearm, given in SOE
 	}
 
 	function Poacher.IsFirearm(wep)
-		if not IsValid(wep) or notFirearms[wep:GetClass()] then return false end
+		if not IsValid(wep) or allowed[wep:GetClass()] then return false end
 
 		return (wep.ishgwep or wep.ishgweapon) and true or false
 	end

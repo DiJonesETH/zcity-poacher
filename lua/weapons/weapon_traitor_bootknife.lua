@@ -13,5 +13,5 @@ SWEP.WorldModelExchange = "models/auditor/bf4/knife_boot.mdl"
 
 SWEP.basebone = 39 -- Knife_Root, handle of the pocket knife
 SWEP.weaponPos = Vector(0, 1.3, 0) -- Y moves the knife along the blade
-SWEP.weaponAng = Angle(0, 0, 90)
+SWEP.weaponAng = Angle(90, 0, 90)
 SWEP.modelscale = 1

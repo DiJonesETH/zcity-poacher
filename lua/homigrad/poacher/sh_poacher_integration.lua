@@ -8,6 +8,7 @@ if SERVER then
 	if not hg_loadcontent or hg_loadcontent:GetBool() then
 		resource.AddWorkshop("1720614156") -- monster boys, suit
 		resource.AddWorkshop("864512618") -- bf4 knife pack, boot knife
+		resource.AddWorkshop("2860779448") -- telescopic baton
 	end
 end
 
@@ -18,12 +19,15 @@ end
 --\\ Role
 	local description = [[Hunts with traps, stamina and strong punches.
 Can't use any firearms.
-Has a boot knife.
+Has a boot knife and a telescopic baton.
 Has 8 snares: they lift victims by the legs or hang them by the neck.
-Has a tripwire gun with a 12 gauge shell.
+Has 8 tripwire guns with 12 gauge shells and a decoy that makes strange sounds.
 Has a suitcase with a combat suit: silent movement, fast attacks with bladed weapons, hidden identity, body armor and night vision.
 Can skin bodies and ragdolled players: crouch and hold E + R.
+Becomes almost invisible when standing still for 5 seconds.
 For people who like to wait.]]
+
+	local descriptionSoe = string.Replace(description, "Can't use any firearms.", "Can't use any firearms except his suppressed TOZ-106.")
 
 	local objective = "You're a poacher and they are your prey. Set up your traps, put on the suit and hunt everyone down."
 
@@ -44,9 +48,9 @@ For people who like to wait.]]
 
 				mode.SubRoles[id] = {
 					Name = "Poacher",
-					Description = description,
+					Description = roundType == "soe" and descriptionSoe or description,
 					Objective = objective,
-					SpawnFunction = function(ply) Poacher.Equip(ply) end,
+					SpawnFunction = function(ply) Poacher.Equip(ply, roundType) end,
 				}
 				data.Traitor[id] = true
 				found = true

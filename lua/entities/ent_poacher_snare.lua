@@ -68,7 +68,7 @@ function ENT:GetWire()
 end
 
 if CLIENT then
-	local wire_color = Color(200, 200, 200)
+	local wire_color = Color(0, 0, 0)
 
 	function ENT:Think()
 		local top, floor = self:GetPos(), self:GetFloor()

@@ -1,7 +1,7 @@
 local Poacher = hg.Poacher
 
 --\\ Perks
-	function Poacher.Equip(ply)
+	function Poacher.Equip(ply, roundType)
 		if not IsValid(ply) then return end
 
 		ply.PoacherPerks = true
@@ -16,9 +16,13 @@ local Poacher = hg.Poacher
 		stamina[1] = Poacher.StaminaRange
 
 		ply:Give("weapon_traitor_bootknife")
+		ply:Give("weapon_poacher_baton")
 		ply:Give("weapon_traitor_poacher_suit")
 		ply:Give("weapon_traitor_snare")
 		ply:Give("weapon_traitor_tripgun")
+		ply:Give("weapon_poacher_decoy")
+
+		if roundType == "soe" then ply:Give("weapon_poacher_toz106") end
 	end
 
 	function Poacher.Clear(ply)

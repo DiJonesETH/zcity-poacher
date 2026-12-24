@@ -16,7 +16,7 @@ SWEP.ModelScale = 0.4
 SWEP.offsetVec = Vector(4, -1.6, 0)
 SWEP.offsetAng = Angle(0, -90, 0)
 
-SWEP.TrapAmount = 1
+SWEP.TrapAmount = 8
 SWEP.PlantTime = 2
 SWEP.ModeNames = {"Head", "Body", "Legs"} -- same order as in ent_poacher_tripgun
 SWEP.MaxWire = 400
