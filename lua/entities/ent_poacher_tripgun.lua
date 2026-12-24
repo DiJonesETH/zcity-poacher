@@ -172,7 +172,7 @@ function ENT:CanBeCut()
 end
 
 function ENT:Cut()
-	sound.Play("weapons/tripwire/ropeshoot.wav", self:GetPos(), 60, 160)
+	sound.Play("npc/roller/blade_cut.wav", self:GetPos(), 60, 110)
 	self:SetFired(true)
 	SafeRemoveEntityDelayed(self, 30)
 end

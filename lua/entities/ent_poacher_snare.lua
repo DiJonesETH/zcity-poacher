@@ -164,7 +164,7 @@ function ENT:Spring(ply)
 	self.HangTime = 0
 	self.LastThink = CurTime()
 
-	rag:EmitSound("weapons/tripwire/ropeshoot.wav", 65, 120)
+	rag:EmitSound("weapons/crossbow/reload1.wav", 65, 120)
 
 	if self:GetNeck() then
 		ply:Notify("The wire... it's around my neck...", 10, "poacher_snare", 0)
@@ -325,7 +325,7 @@ function ENT:CanBeCut(ply)
 end
 
 function ENT:Cut()
-	sound.Play("weapons/tripwire/ropeshoot.wav", self:GetHeldPos() or self:GetFloor(), 60, 160)
+	sound.Play("npc/roller/blade_cut.wav", self:GetHeldPos() or self:GetFloor(), 60, 110)
 	self:Remove()
 end
 
