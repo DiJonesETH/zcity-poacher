@@ -101,7 +101,7 @@ function ENT:Think()
 		end,
 	})
 
-	if IsValid(tr.Entity) then self:Fire(tr.Entity) end
+	if IsValid(tr.Entity) then self:FireShell(tr.Entity) end
 
 	return true
 end
@@ -121,7 +121,7 @@ function ENT:GetShotDir(target)
 	return aim:Dot(dir) > 0.7 and aim or dir
 end
 
-function ENT:Fire(target)
+function ENT:FireShell(target)
 	if self:GetFired() then return end
 	self:SetFired(true)
 
