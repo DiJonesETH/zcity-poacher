@@ -1,0 +1,6 @@
+{
+	"title": "Z-City: Poacher",
+	"type": "gamemode",
+	"tags": ["roleplay", "fun"],
+	"ignore": ["*.git*", "*.md", "LICENSE"]
+}
