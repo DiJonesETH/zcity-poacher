@@ -23,7 +23,7 @@ local Poacher = hg.Poacher
 	}
 	Poacher.SuitArmor = {
 		["torso"] = "vest1",
-		["face"] = "nightvision1",
+		["face"] = "thermal1",
 	}
 --//
 
