@@ -5,6 +5,7 @@ local Poacher = hg.Poacher
 --\\ Perks
 	Poacher.StaminaRange = 300 -- default player has 180
 	Poacher.MeleeDamageMul = 1.5
+	Poacher.Profession = "huntsman" -- sees footprints of other players
 --//
 
 --\\ Suit

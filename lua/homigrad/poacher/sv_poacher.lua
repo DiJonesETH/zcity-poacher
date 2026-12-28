@@ -8,6 +8,7 @@ local Poacher = hg.Poacher
 		ply:SetNWBool("Poacher_Perks", true)
 		ply:SetNWBool("Poacher_NoFirearms", true)
 		ply.MeleeDamageMul = Poacher.MeleeDamageMul
+		ply.Profession = Poacher.Profession -- replaces the random one, sent to the client after that
 
 		-- stamina.max is recalculated from range every organism tick
 		local stamina = ply.organism.stamina
