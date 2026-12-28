@@ -17,3 +17,7 @@ SWEP.weaponAng = Angle(90, 0, 90)
 SWEP.modelscale = 1
 
 SWEP.PoacherNoStamina = true -- swings don't take stamina from Poacher
+
+-- cuts are silent, swings and hits on walls are not
+SWEP.AttackHitFlesh = "common/null.wav"
+SWEP.Attack2HitFlesh = "common/null.wav"
