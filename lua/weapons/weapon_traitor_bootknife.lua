@@ -18,6 +18,7 @@ SWEP.modelscale = 1
 
 SWEP.PoacherNoStamina = true -- swings don't take stamina from Poacher
 
--- cuts are silent, swings and hits on walls are not
+-- swings and cuts are silent, hits on walls are not
+SWEP.AttackSwing = "common/null.wav"
 SWEP.AttackHitFlesh = "common/null.wav"
 SWEP.Attack2HitFlesh = "common/null.wav"
