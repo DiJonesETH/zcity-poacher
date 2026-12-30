@@ -254,6 +254,8 @@ hook.Add("PostCleanupMap", "Poacher_Gas", Poacher.ClearGas)
 
 --\\ Effects on players
 	local function isProtected(ply)
+		if ply.PoacherPerks then return true end
+
 		return Poacher.GasMasks[ply.armors and ply.armors["face"] or ""] or Poacher.GasImmuneClasses[ply.PlayerClassName or ""] or false
 	end
 

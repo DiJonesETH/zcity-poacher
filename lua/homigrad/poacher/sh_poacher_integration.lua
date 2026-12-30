@@ -36,7 +36,7 @@ Can't use any firearms.
 Has a boot knife and a telescopic baton.
 Has 8 snares: they lift victims by the legs or hang them by the neck.
 Has 8 tripwire guns with 12 gauge shells and a decoy that makes strange sounds.
-Has 3 grenades with CS gas.
+Has 3 grenades with CS gas and is immune to it.
 Has a suitcase with a combat suit: silent movement, fast attacks with bladed weapons, fast crouch walking, hidden identity, body armor and thermal goggles with night vision.
 Always has the huntsman occupation: sees footprints.
 Can skin bodies and ragdolled players: crouch and hold E + R.
@@ -44,7 +44,7 @@ In the suit becomes almost invisible after 5 seconds without movement, crouch wa
 For people who like to wait.]]
 
 	local descriptionSoe = string.Replace(description, "Can't use any firearms.", "Can't use any firearms except his suppressed TOZ-106.")
-	descriptionSoe = string.Replace(descriptionSoe, "Has 3 grenades with CS gas.", "Has 3 grenades with CS gas.\nHas 8 sabotage rounds: a gun loaded with it explodes and tears off both hands of the shooter.")
+	descriptionSoe = string.Replace(descriptionSoe, "Has 3 grenades with CS gas and is immune to it.", "Has 3 grenades with CS gas and is immune to it.\nHas 8 sabotage rounds: a gun loaded with it explodes and tears off both hands of the shooter.")
 
 	local objective = "Hunt"
 

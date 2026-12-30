@@ -4,7 +4,7 @@ SWEP.PrintName = "CS Gas Grenade"
 SWEP.Instructions =
 [[Tear gas grenade. The gas spreads through the rooms, makes people cough and burns their eyes. After two minutes in it they start to suffocate. A gas mask protects from it, holding breath helps for a while.
 
-You are not immune to it.
+Poacher is immune to it.
 
 LMB - High ready
 While high ready:
