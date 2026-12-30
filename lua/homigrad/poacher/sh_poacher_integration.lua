@@ -63,6 +63,9 @@ For people who like to wait.]]
 				local data = mode.RoleChooseRoundTypes[roundType]
 				if not data or not data.Traitor then continue end
 
+				found = true
+				if data.Traitor[id] and mode.SubRoles[id] then continue end
+
 				mode.SubRoles[id] = {
 					Name = "Poacher",
 					Description = roundType == "soe" and descriptionSoe or description,
@@ -70,7 +73,6 @@ For people who like to wait.]]
 					SpawnFunction = function(ply) Poacher.Equip(ply, roundType) end,
 				}
 				data.Traitor[id] = true
-				found = true
 			end
 		end
 
@@ -278,7 +280,7 @@ For people who like to wait.]]
 	end
 --//
 
-hook.Add("Initialize", "Poacher_Integration", function()
+Poacher.OnReady("Poacher_Integration", function()
 	if Poacher.Integrated then return end
 	Poacher.Integrated = true
 

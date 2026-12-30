@@ -23,7 +23,7 @@ function Poacher.HasIntro(ply)
 	return file.Exists("sound/" .. Poacher.IntroSound, "GAME")
 end
 
-hook.Add("Initialize", "Poacher_Intro", function()
+Poacher.OnReady("Poacher_Intro", function()
 	if Poacher.IntroPatched then return end
 
 	local old = net.Receivers["hmcd_roundstart"]
@@ -50,7 +50,7 @@ hook.Add("Initialize", "Poacher_Intro", function()
 end)
 
 -- hides "Occupation: ..." in the intro of Poacher, the ability to see footprints still needs it
-hook.Add("Initialize", "Poacher_HideOccupation", function()
+Poacher.OnReady("Poacher_HideOccupation", function()
 	if Poacher.OccupationPatched then return end
 
 	for name, hooks in pairs(zb and zb.modesHooks or {}) do

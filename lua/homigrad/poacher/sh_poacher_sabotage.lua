@@ -148,7 +148,7 @@ if SERVER then
 	end
 end
 
-hook.Add("Initialize", "Poacher_Sabotage", function()
+Poacher.OnReady("Poacher_Sabotage", function()
 	if Poacher.SabotagePatched then return end
 	Poacher.SabotagePatched = true
 

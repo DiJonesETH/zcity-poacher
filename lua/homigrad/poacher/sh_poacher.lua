@@ -2,6 +2,32 @@
 hg.Poacher = hg.Poacher or {}
 local Poacher = hg.Poacher
 
+--\\ Start
+	-- one broken "Initialize" hook of any addon stops all hooks after it, and their order is random.
+	-- so everything here has several chances to start and every function is called separately
+	local waiting = {}
+
+	function Poacher.OnReady(name, func)
+		waiting[name] = func
+	end
+
+	local function start()
+		for name, func in pairs(waiting) do
+			waiting[name] = nil
+			ProtectedCall(func)
+		end
+	end
+
+	hook.Add("Initialize", "Poacher_Start", start)
+	hook.Add("InitPostEntity", "Poacher_Start", start)
+	timer.Create("Poacher_Start", 1, 0, function()
+		start()
+
+		-- roles disappear if the gamemode was reloaded
+		if Poacher.AddRoles then Poacher.AddRoles() end
+	end)
+--//
+
 --\\ Perks
 	Poacher.StaminaRange = 300 -- default player has 180
 	Poacher.MeleeDamageMul = 1.5

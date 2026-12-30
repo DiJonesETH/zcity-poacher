@@ -68,7 +68,7 @@ local function getCamo(ply)
 	return camo
 end
 
-hook.Add("Initialize", "Poacher_Camo", function()
+Poacher.OnReady("Poacher_Camo", function()
 	local old = hg.renderOverride
 	if not isfunction(old) or Poacher.CamoPatched then return end
 	Poacher.CamoPatched = true
