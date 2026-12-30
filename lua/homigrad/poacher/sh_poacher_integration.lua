@@ -12,6 +12,18 @@ if SERVER then
 		resource.AddWorkshop("864512618") -- bf4 knife pack, boot knife
 		resource.AddWorkshop("2860779448") -- telescopic baton
 	end
+
+	-- own models of this addon are not in the workshop
+	for _, name in ipairs({"cs_grenade", "c_cs_grenade", "sabotage_round"}) do
+		for _, ext in ipairs({"mdl", "vvd", "phy", "dx90.vtx"}) do
+			resource.AddSingleFile("models/poacher/" .. name .. "." .. ext)
+		end
+	end
+
+	resource.AddSingleFile("materials/models/poacher/poacher_cs_grenade.vmt")
+	resource.AddSingleFile("materials/models/poacher/poacher_cs_grenade.vtf")
+	resource.AddSingleFile("materials/vgui/poacher/cs_grenade.png")
+	resource.AddSingleFile("materials/vgui/poacher/sabotage_round.png")
 end
 
 local function warn(what)
@@ -24,13 +36,15 @@ Can't use any firearms.
 Has a boot knife and a telescopic baton.
 Has 8 snares: they lift victims by the legs or hang them by the neck.
 Has 8 tripwire guns with 12 gauge shells and a decoy that makes strange sounds.
-Has a suitcase with a combat suit: silent movement, fast attacks with bladed weapons, hidden identity, body armor and thermal goggles with night vision.
+Has 3 grenades with CS gas.
+Has a suitcase with a combat suit: silent movement, fast attacks with bladed weapons, fast crouch walking, hidden identity, body armor and thermal goggles with night vision.
 Always has the huntsman occupation: sees footprints.
 Can skin bodies and ragdolled players: crouch and hold E + R.
 In the suit becomes almost invisible after 5 seconds without movement, crouch walking doesn't break it.
 For people who like to wait.]]
 
 	local descriptionSoe = string.Replace(description, "Can't use any firearms.", "Can't use any firearms except his suppressed TOZ-106.")
+	descriptionSoe = string.Replace(descriptionSoe, "Has 3 grenades with CS gas.", "Has 3 grenades with CS gas.\nHas 8 sabotage rounds: a gun loaded with it explodes and tears off both hands of the shooter.")
 
 	local objective = "Hunt"
 

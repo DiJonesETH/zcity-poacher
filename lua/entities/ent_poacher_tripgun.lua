@@ -90,11 +90,9 @@ function ENT:Think()
 		maxs = hull,
 		mask = MASK_SHOT_HULL,
 		filter = function(ent)
-			if ent:IsPlayer() then return ent ~= planter and ent:Alive() and not IsValid(ent.FakeRagdoll) end
+			if hg.Poacher.IsPartOf(ent, planter) then return false end
+			if ent:IsPlayer() then return ent:Alive() and not IsValid(ent.FakeRagdoll) end
 			if ent:IsNPC() or ent:IsNextBot() then return true end
-
-			local owner = ent:IsRagdoll() and hg.RagdollOwner(ent)
-			if owner and owner == planter then return false end
 
 			-- thrown and pushed props pull the wire too
 			return ent:GetMoveType() == MOVETYPE_VPHYSICS and ent:GetVelocity():LengthSqr() > 400

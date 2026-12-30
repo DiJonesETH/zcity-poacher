@@ -10,6 +10,7 @@ local Poacher = hg.Poacher
 
 --\\ Suit
 	Poacher.BladeSpeedMul = 2.5
+	Poacher.CrouchSpeedMul = 1.8 -- crouch walking in the suit, 60 by default. Usual walking is 85
 	Poacher.SuitChangeTime = 5
 	Poacher.SuitName = "Unknown"
 	Poacher.SuitColor = Color(40, 40, 40)
@@ -26,6 +27,33 @@ local Poacher = hg.Poacher
 		["torso"] = "vest1",
 		["face"] = "thermal1",
 	}
+--//
+
+--\\ Fast crouch walking
+	hook.Add("HG_MovementCalc_2", "Poacher_Suit", function(mul, ply)
+		if ply:GetNWBool("Poacher_Suit", false) and ply:Crouching() then mul[1] = mul[1] * Poacher.CrouchSpeedMul end
+	end)
+--//
+
+--\\ Ragdolled player
+	-- the old ragdoll exists for some time while the player is getting up
+	function Poacher.IsRagdolled(ply)
+		return IsValid(ply.FakeRagdoll) or IsValid(ply:GetNWEntity("FakeRagdoll")) or IsValid(ply:GetNWEntity("FakeRagdollOld"))
+	end
+
+	-- his body, ragdoll or things in its hands
+	function Poacher.IsPartOf(ent, ply)
+		if not IsValid(ply) then return false end
+		if ent == ply or ent.ply == ply or ent:GetNWEntity("ply") == ply then return true end
+
+		local rag = IsValid(ply.FakeRagdoll) and ply.FakeRagdoll or ply:GetNWEntity("FakeRagdollOld")
+		local owner, parent = ent:GetOwner(), ent:GetParent()
+
+		if IsValid(owner) and (owner == ply or owner == rag) then return true end
+		if IsValid(parent) and (parent == ply or parent == rag) then return true end
+
+		return IsValid(rag) and (ent == rag or ent == rag.fakeGun)
+	end
 --//
 
 --\\ Snare

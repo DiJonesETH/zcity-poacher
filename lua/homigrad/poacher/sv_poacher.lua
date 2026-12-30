@@ -23,7 +23,12 @@ local Poacher = hg.Poacher
 		ply:Give("weapon_traitor_tripgun")
 		ply:Give("weapon_poacher_decoy")
 
-		if roundType == "soe" then ply:Give("weapon_poacher_toz106") end
+		ply:Give("weapon_poacher_csgas")
+
+		if roundType == "soe" then
+			ply:Give("weapon_poacher_toz106")
+			ply:Give("weapon_poacher_sabotage")
+		end
 	end
 
 	function Poacher.Clear(ply)

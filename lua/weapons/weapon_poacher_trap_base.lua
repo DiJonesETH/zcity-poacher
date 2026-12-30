@@ -86,11 +86,18 @@ function SWEP:Think()
 	if SERVER then self:PlantThink() end
 end
 
+-- can't be used in ragdoll and while getting up
+function SWEP:CanPlant(ply)
+	local org = ply.organism
+
+	return ply:Alive() and not ply:InVehicle() and not hg.Poacher.IsRagdolled(ply) and org and org.canmove and not org.otrub
+end
+
 function SWEP:PlantThink()
 	local ply = self:GetOwner()
 	local place
 
-	if ply:KeyDown(IN_ATTACK) and not IsValid(ply.FakeRagdoll) and (self.NextPlant or 0) < CurTime() then
+	if ply:KeyDown(IN_ATTACK) and self:CanPlant(ply) and (self.NextPlant or 0) < CurTime() then
 		place = self:FindPlacement(ply)
 	end
 
@@ -157,7 +164,7 @@ local color_hint, color_bad = Color(190, 190, 190), Color(200, 60, 60)
 
 function SWEP:DrawHUD()
 	local ply = self:GetOwner()
-	if not IsValid(ply) or IsValid(ply:GetNWEntity("FakeRagdoll")) then return end
+	if not IsValid(ply) or hg.Poacher.IsRagdolled(ply) then return end
 
 	local x, y = ScrW() * 0.5, ScrH() * 0.8
 	local place, reason = self:FindPlacement(ply)
