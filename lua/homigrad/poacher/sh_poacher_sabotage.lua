@@ -106,6 +106,22 @@ if SERVER then
 		end
 	end
 
+	-- after the shot is finished, the weapon is still used in this call
+	function Poacher.SabotageFired(wep)
+		local planter = wep.PoacherSabotage
+		if planter == nil then return end
+		wep.PoacherSabotage = nil
+
+		timer.Simple(0, function()
+			if IsValid(wep) then Poacher.BlowUpWeapon(wep, planter) end
+		end)
+	end
+
+	-- for weapons that shoot without PrimaryShoot of the base
+	hook.Add("EntityFireBullets", "Poacher_Sabotage", function(ent)
+		if ent.PoacherSabotage ~= nil then Poacher.SabotageFired(ent) end
+	end)
+
 	function Poacher.BlowUpWeapon(wep, planter)
 		local ply = wep:GetOwner()
 		ply = IsValid(ply) and ply:IsPlayer() and ply:Alive() and ply.organism and ply or nil
@@ -163,17 +179,8 @@ Poacher.OnReady("Poacher_Sabotage", function()
 		end
 
 		function stored:PrimaryShoot(...)
-			local planter = self.PoacherSabotage
-			self.PoacherSabotage = nil
-
 			old(self, ...)
-
-			if planter == nil then return end
-
-			-- after the shot is finished, the weapon is still used in this call
-			timer.Simple(0, function()
-				if IsValid(self) then Poacher.BlowUpWeapon(self, planter) end
-			end)
+			Poacher.SabotageFired(self)
 		end
 
 		return

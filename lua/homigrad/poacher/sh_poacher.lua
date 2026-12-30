@@ -28,6 +28,8 @@ local Poacher = hg.Poacher
 	end)
 --//
 
+Poacher.Version = "2026-12-31.2" -- printed to the console, to check that the update was installed
+
 --\\ Perks
 	Poacher.StaminaRange = 300 -- default player has 180
 	Poacher.MeleeDamageMul = 1.5

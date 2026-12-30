@@ -286,6 +286,8 @@ Poacher.OnReady("Poacher_Integration", function()
 
 	if not Poacher.AddRoles() then warn("homicide roles") end
 
+	MsgN("[Poacher] Version " .. Poacher.Version .. " started on the " .. (SERVER and "server" or "client"))
+
 	patchWeapons()
 	patchPoison()
 

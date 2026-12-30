@@ -16,20 +16,19 @@ if CLIENT then
 		local emitter = ParticleEmitter(self:GetPos())
 		if not emitter then return end
 
-		local particle = emitter:Add("particle/particle_smokegrenade", self:LocalToWorld(offset))
+		local particle = emitter:Add("particle/smokesprites_0001", self:LocalToWorld(offset))
 
 		if particle then
 			particle:SetVelocity(self:GetUp() * math.Rand(60, 110) + VectorRand(-20, 20))
 			particle:SetAirResistance(120)
 			particle:SetGravity(Vector(0, 0, 15))
 			particle:SetDieTime(math.Rand(0.8, 1.4))
-			particle:SetStartAlpha(110)
+			particle:SetStartAlpha(230)
 			particle:SetEndAlpha(0)
 			particle:SetStartSize(2)
-			particle:SetEndSize(math.Rand(22, 34))
+			particle:SetEndSize(math.Rand(30, 46))
 			particle:SetRoll(math.Rand(0, 360))
-			particle:SetColor(222, 224, 210)
-			particle:SetLighting(true)
+			particle:SetColor(hg.Poacher.GetGasColor(self:GetPos()))
 		end
 
 		emitter:Finish()

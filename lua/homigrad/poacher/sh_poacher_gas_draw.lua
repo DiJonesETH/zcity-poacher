@@ -6,7 +6,19 @@ local SIZE, OFFSET = Poacher.GasCell, 512
 local LIFE = 5
 local MAX_CELLS = 260 -- the closest ones
 local MAX_DIST = 3000 ^ 2
-local material = "particle/particle_smokegrenade"
+
+-- sprites of the usual smoke, "particle_smokegrenade" is almost transparent in Z-City
+local materials = {}
+for i = 1, 16 do materials[i] = string.format("particle/smokesprites_%04d", i) end
+
+-- white, but not glowing in dark rooms
+local function getColor(pos)
+	local light = render.GetLightColor(pos)
+	local white = 245 * math.Clamp(math.max(light.x, light.y, light.z) ^ 0.45, 0.3, 1)
+
+	return white, white, white
+end
+Poacher.GetGasColor = getColor
 
 local cells, nextCell, received, budget = {}, 0, 0, 0
 local emitter
@@ -32,32 +44,19 @@ net.Receive("Poacher_Gas", function()
 end)
 
 local function addParticle(cell)
-	local particle = emitter:Add(material, cell.pos + VectorRand(-SIZE * 0.5, SIZE * 0.5))
+	local particle = emitter:Add(materials[math.random(#materials)], cell.pos + VectorRand(-SIZE * 0.5, SIZE * 0.5))
 	if not particle then return end
 
 	particle:SetVelocity(VectorRand(-6, 6))
 	particle:SetAirResistance(20)
-	particle:SetDieTime(LIFE)
-	particle:SetStartAlpha(0)
+	particle:SetDieTime(math.Rand(0.8, 1.2) * LIFE)
+	particle:SetStartAlpha(Lerp(cell.amount, 45, 190))
 	particle:SetEndAlpha(0)
-	particle:SetStartSize(SIZE * 0.9)
-	particle:SetEndSize(SIZE * 1.3)
+	particle:SetStartSize(SIZE * 0.5)
+	particle:SetEndSize(SIZE * 1.6)
 	particle:SetRoll(math.Rand(0, 360))
 	particle:SetRollDelta(math.Rand(-0.15, 0.15))
-	particle:SetColor(222, 224, 210)
-	particle:SetLighting(true)
-
-	-- appears and disappears smoothly
-	local start, alpha = CurTime(), Lerp(cell.amount, 12, 75)
-
-	particle:SetNextThink(CurTime())
-	particle:SetThinkFunction(function(p)
-		local frac = math.Clamp((CurTime() - start) / LIFE, 0, 1)
-		local a = alpha * math.min(frac * 4, (1 - frac) * 2, 1)
-		p:SetStartAlpha(a)
-		p:SetEndAlpha(a)
-		p:SetNextThink(CurTime() + 0.05)
-	end)
+	particle:SetColor(getColor(cell.pos))
 end
 
 hook.Add("Think", "Poacher_Gas", function()
@@ -93,19 +92,25 @@ end)
 		if not IsValid(ply) then return end
 
 		local target = ply:Alive() and ply:GetNWFloat("Poacher_Gas", 0) or 0
-		blur = math.Approach(blur, target, FrameTime() * (ply:Alive() and 0.25 or 5))
+		blur = math.Approach(blur, target, FrameTime() * (ply:Alive() and 0.5 or 5))
 		if blur <= 0.01 then return end
 
 		-- sometimes it gets better for a moment, like after blinking
-		local amount = blur * (0.85 + math.sin(CurTime() * 1.3) * 0.15) * 7
+		local amount = blur * (0.85 + math.sin(CurTime() * 1.3) * 0.15) * Poacher.GasBlurPower
 
 		render.SetMaterial(blurMat)
 
-		for i = 1, 3 do
-			blurMat:SetFloat("$blur", amount * i / 3)
+		for i = 1, 5 do
+			blurMat:SetFloat("$blur", amount * i / 5)
 			blurMat:Recompute()
 			render.UpdateScreenEffectTexture()
 			render.DrawScreenQuad()
 		end
+
+		-- tears
+		cam.Start2D()
+			surface.SetDrawColor(225, 225, 225, 70 * blur)
+			surface.DrawRect(0, 0, ScrW(), ScrH())
+		cam.End2D()
 	end)
 --//

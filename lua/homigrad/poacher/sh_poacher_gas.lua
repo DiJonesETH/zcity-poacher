@@ -10,7 +10,9 @@ Poacher.GasHalfLifeOutdoors = 8
 Poacher.GasMaxCells = 1500
 
 Poacher.GasMin = 0.08 -- weaker gas doesn't affect players
-Poacher.GasBlurTime = 40 -- time to the strongest blur
+Poacher.GasBlurPower = 18 -- strength of the strongest blur
+Poacher.GasBlurStart = 0.4 -- this part of the blur comes in the first seconds
+Poacher.GasBlurTime = 30 -- time to the strongest blur
 Poacher.GasBlurFadeTime = 45
 Poacher.GasChokeTime = 120 -- after that the player can't get oxygen
 Poacher.GasOxygenLoss = 0.5 -- per second, added to the usual loss when he can't breathe

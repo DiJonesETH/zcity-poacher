@@ -298,7 +298,8 @@ hook.Add("PostCleanupMap", "Poacher_Gas", Poacher.ClearGas)
 		end
 
 		if inGas then
-			blur = math.min(blur + dt / Poacher.GasBlurTime * math.Clamp(amount * 2, 0.5, 1.5), 1)
+			local time = blur < Poacher.GasBlurStart and 8 or Poacher.GasBlurTime
+			blur = math.min(blur + dt / time * math.Clamp(amount * 2, 0.5, 1.5), 1)
 		else
 			blur = math.max(blur - dt / Poacher.GasBlurFadeTime, 0)
 		end
